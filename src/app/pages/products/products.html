@@ -1,0 +1,54 @@
+<div class="container mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Inventario de Productos</h2>
+    <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-200">
+      Agregar Producto
+    </button>
+  </div>
+
+  <div class="overflow-x-auto bg-white rounded-xl shadow-md border border-gray-100">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 text-sm font-semibold uppercase tracking-wider">
+          <th class="p-4">Producto</th>
+          <th class="p-4">Categoría</th>
+          <th class="p-4">Precio</th>
+          <th class="p-4">Stock</th>
+          <th class="p-4 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 text-gray-700 text-sm">
+        @for (product of products; track product.id) {
+          <tr class="hover:bg-gray-50 transition duration-150">
+            <td class="p-4 font-medium text-gray-900">{{ product.name }}</td>
+            <td class="p-4">
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
+                {{ product.category }}
+              </span>
+            </td>
+            <td class="p-4 font-semibold">${{ product.price }}</td>
+            <td class="p-4">
+              <span [class]="product.stock > 5 ? 'text-green-600' : 'text-red-600 font-medium'">
+                {{ product.stock }} u.
+              </span>
+            </td>
+            <td class="p-4 text-center space-x-2">
+              <button class="text-indigo-600 hover:text-indigo-900 font-medium transition">
+                Editar
+              </button>
+              <button class="text-red-600 hover:text-red-900 font-medium transition">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="p-8 text-center text-gray-400 italic">
+              No hay productos registrados en la tiendita todavía.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
